@@ -11,7 +11,6 @@ public:
                 }
             }
         }
-        if(dp[a] == INT_MAX) return -1;
-        return dp[a];
+        return dp[a]==INT_MAX?-1:dp[a];
     }
 };
