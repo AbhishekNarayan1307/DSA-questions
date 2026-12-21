@@ -9,16 +9,12 @@ public:
 
         while (l < r) {
             if (height[l] <= height[r]) {
-                if (height[l] >= maxLeft)
-                    maxLeft = height[l];
-                else
-                    res += maxLeft - height[l];
+                maxLeft = max(maxLeft, height[l]);
+                res += maxLeft - height[l];
                 l++;
             } else {
-                if (height[r] >= maxRight)
-                    maxRight = height[r];
-                else
-                    res += maxRight - height[r];
+                maxRight = max(maxRight, height[r]);
+                res += maxRight - height[r];
                 r--;
             }
         }
