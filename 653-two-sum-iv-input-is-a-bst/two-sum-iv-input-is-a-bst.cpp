@@ -25,7 +25,7 @@ public:
         for(int i : arr){
             if(mp.find(k-i) != mp.end()) return true;
             else{
-                mp[i] = i;
+                mp[i] = 1;
             }
         }
         return false;
