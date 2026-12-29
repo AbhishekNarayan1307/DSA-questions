@@ -1,16 +1,14 @@
 class Solution {
 public:
     bool isBipartite(vector<vector<int>>& graph) {
-        int n = graph.size();
-        vector<int> colour(n, -1);
-        queue<int>q;
-        for(int i = 0; i < n; i++){
+        vector<int> colour(graph.size(), -1);
+        queue<int> q;
+        for(int i = 0; i < graph.size(); i++){
             if(colour[i] != -1) continue;
-
             q.push(i);
             colour[i] = 0;
             while(!q.empty()){
-                int node = q.front();
+                auto node = q.front();
                 q.pop();
                 for(int j : graph[node]){
                     if(colour[j] == -1){
