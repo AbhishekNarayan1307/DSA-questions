@@ -23,10 +23,8 @@ public:
         ListNode* del = st.top();
         st.pop();
         if(st.empty()){
-            head = head->next;
-            delete del;
-            return head;
-        }
+            return head->next;
+        } 
         ListNode* prev = st.top();
         prev->next = del->next;
         delete del;
