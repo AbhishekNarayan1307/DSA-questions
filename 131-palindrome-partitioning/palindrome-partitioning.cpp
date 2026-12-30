@@ -9,13 +9,14 @@ public:
         return true;
     }
     void solve(string s, vector<vector<string>>&res, vector<string>&path, int start){
-        if(start == s.length()){
+        if(start == s.size()){
             res.push_back(path);
             return;
         }
-        for(int end = start + 1; end <= s.length(); end++){
+        for(int end = start + 1; end <= s.size(); end++){
             if(isPal(s, start, end-1)){
-                path.push_back(s.substr(start, end - start));
+                string temp = s.substr(start, end-start);
+                path.push_back(temp);
                 solve(s, res, path, end);
                 path.pop_back();
             }
