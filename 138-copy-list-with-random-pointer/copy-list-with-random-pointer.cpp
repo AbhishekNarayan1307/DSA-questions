@@ -18,16 +18,15 @@ class Solution {
 public:
     Node* copyRandomList(Node* head) {
         if(head == NULL) return NULL;
-        Node* newHead = new Node(head->val);
-        Node* oldTemp = head->next;
-        Node* newTemp = newHead;
         unordered_map<Node*, Node*> mp;
+        Node* oldTemp = head->next;
+        Node* newHead = new Node(head->val);
+        Node* newTemp = newHead;
         mp[head] = newHead;
         while(oldTemp){
             Node* copyNode = new Node(oldTemp->val);
             newTemp->next = copyNode;
             mp[oldTemp] = copyNode;
-            
             oldTemp = oldTemp->next;
             newTemp = newTemp->next;
         }
