@@ -1,23 +1,25 @@
 class Solution {
 public:
     vector<int> asteroidCollision(vector<int>& asteroids) {
-        
-        stack <int> st;
+        stack<int> st;
         for(int a : asteroids){
             if(a > 0) st.push(a);
             else{
-                while(!st.empty() && st.top() < -a && st.top() > 0) st.pop();
+                while(!st.empty() && st.top() > 0 && st.top() < -a) st.pop();
+                if(!st.empty() && st.top() == -a){
+                    st.pop();
+                    continue;
+                } 
                 if(st.empty() || st.top() < 0) st.push(a);
-                else if(!st.empty() && st.top() == -a) st.pop();
             }
         }
-        if(st.empty()) return {};
-        vector<int> res(st.size());
-        int i = res.size() - 1;
-        while(!st.empty()){
-            res[i--] = st.top();
+        if(st.empty()) return {}; 
+        int x = st.size();
+        vector<int> ans(x);
+        for(int i = x - 1; i>= 0; i--){
+            ans[i] = st.top();
             st.pop();
         }
-        return res;
+        return ans;
     }
 };
